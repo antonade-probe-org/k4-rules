@@ -1,0 +1,74 @@
+== u0 to sgp/1, commits 1, merges 0
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/sgp/1.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Fsgp%2F1        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 1 violation:        
+remote: 
+remote:   1fe061ee36885691d5115a9ade6d092221684e63        
+remote: 
+== n300 to sgp/1, commits 300, merges 0
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/sgp/1.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Fsgp%2F1        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 300 violations (showing first 10):        
+remote: 
+remote:   193c9aeffa2d7bb64e630322c71bd54070095471        
+remote:   50e0b476b49a6c5547f8c1869d0c8718312339d2        
+== n1100 to sgp/2, commits 1100, merges 0
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/sgp/2.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Fsgp%2F2        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 1100 violations (showing first 10):        
+remote: 
+remote:   e87ba9d45644a900ecfb0bd7dc0052c1fe742e88        
+remote:   6787384383b8234049db06ea04d529a74883962f        
+== x to sgp/3, commits 257, merges 1
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/sgp/3.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Fsgp%2F3        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 1 violation:        
+remote: 
+remote:   1fe061ee36885691d5115a9ade6d092221684e63        
+remote: 
+== y to sgp/4, commits 256, merges 0
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/sgp/4.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Fsgp%2F4        
+remote: 
+remote: - Commits must have verified signatures.        
+remote:   Found 1 violation:        
+remote: 
+remote:   bf236ed7af4b3780ba98bd8ef75ac802f3460170        
+remote: 
+== s to sgp/5, commits 255, merges 0
+  ACCEPTED
+== m1 to linp/1, commits 2, merges 1
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/linp/1.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Flinp%2F1        
+remote: 
+remote: - This branch must not contain merge commits.        
+remote:   Found 1 violation:        
+remote: 
+remote:   3af7a47f30388980d7da7fa5bd5d16c99642e5cd        
+remote: 
+== m300 to linp/2, commits 302, merges 1
+  REFUSED
+remote: error: GH013: Repository rule violations found for refs/heads/linp/2.        
+remote: Review all repository rules at https://github.com/antonade-probe-org/k4-rules/rules?ref=refs%2Fheads%2Flinp%2F2        
+remote: 
+remote: - This branch must not contain merge commits.        
+remote:   Found 1 violation:        
+remote: 
+remote:   3af7a47f30388980d7da7fa5bd5d16c99642e5cd        
+remote: 
+== n300 to linp/3, commits 300, merges 0
+  ACCEPTED
