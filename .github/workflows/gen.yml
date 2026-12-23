@@ -1,0 +1,49 @@
+name: gen
+on:
+  push:
+    branches: [tools]
+permissions:
+  contents: write
+  statuses: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          R: ${{ github.repository }}
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          M=$(git rev-parse origin/main)
+          for b in sg lin chk sec sgp/1 sgp/2 sgp/3 sgp/4 sgp/5 linp/1 linp/2 linp/3; do refs="${refs:-} $M:refs/heads/$b"; done
+          git push -q origin $refs
+          # one unsigned commit, made before everything else
+          git checkout -q -B u0 $M; echo u0 > u0.txt; git add u0.txt; git commit -qm "Note u0"
+          # many unsigned commits
+          git checkout -q -B n $M
+          for i in $(seq 1 1100); do echo $i > n.txt; git add n.txt; git commit -qm "Step $i"; if [ $i = 300 ]; then git branch -f n300; fi; done
+          git branch -f n1100
+          # a merge commit first, then 300 ordinary commits
+          git checkout -q -B m1 $M; git merge -q --no-ff -m "Merge note" u0; git checkout -q -B m300
+          for i in $(seq 1 300); do echo $i > m.txt; git add m.txt; git commit -qm "Line $i"; done
+          git push -q origin u0 n300 n1100 m1 m300
+          gh api "repos/$R/statuses/$(git rev-parse n300~40)" -f state=success -f context=ci --jq .state
+          # 255 commits signed by GitHub: objects first, one ref at the end
+          p=$M; f=""
+          for i in $(seq 1 255); do
+            t=$(git rev-parse "n1100~$((1100 - i))^{tree}")
+            p=$(gh api "repos/$R/git/commits" -f message="Signed step $i" -f tree=$t -f "parents[]=$p" --jq .sha); f=${f:-$p}; sleep 1.2
+          done
+          for b in s x; do gh api "repos/$R/git/refs" -f ref=refs/heads/$b -f sha=$p --jq .ref; done
+          { echo "first signed $f"; gh api "repos/$R/commits/$f" --jq '.commit.verification|{verified,reason}'; echo "last signed $p"; gh api "repos/$R/commits/$p" --jq '.commit.verification|{verified,reason}'; } | tee /tmp/out.txt
+          # x: the old unsigned commit comes in through a merge that GitHub signs. y: unsigned commit as number 256
+          gh api "repos/$R/merges" -f base=x -f head=u0 -f commit_message="Merge note" --jq '.sha,(.commit.verification|{verified,reason})' | tee -a /tmp/out.txt
+          git fetch -q origin; git checkout -q -B y origin/s; echo y > y.txt; git add y.txt; git commit -qm "Note y"; git push -q origin y
+          for b in s x y; do echo "$b commits over main: $(git rev-list --count $M..$( [ $b = y ] && echo y || echo origin/$b))" >> /tmp/out.txt; done
+          git checkout -q -B res1 $M; cp /tmp/out.txt out.txt; git add out.txt; git commit -qm "Result"; git push -q origin res1
